@@ -77,6 +77,60 @@
       border-top: 1px solid #e2e8f0;
       font-size: 0.9rem;
     }
+    .calc-subheading {
+      color: var(--gray);
+      margin: -0.5rem 0 2rem;
+    }
+    .calc {
+      background: var(--light);
+      align-items: center;
+    }
+    .calc-field {
+      margin-bottom: 1.5rem;
+    }
+    .calc-field:last-child {
+      margin-bottom: 0;
+    }
+    .calc-field label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .calc-value {
+      color: var(--primary);
+    }
+    .calc-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .calc-results {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .calc-result + .calc-result {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .calc-result-label {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    .calc-result-number {
+      color: var(--primary);
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .calc-note {
+      color: var(--gray);
+      font-size: 0.85rem;
+      margin: 1.25rem 0 0;
+    }
   </style>
 </head>
 <body>
@@ -111,7 +165,53 @@
   </section>
 
   <section class="section" id="interactive-slot">
-    <!-- Placeholder section for LightSprint agent experiments -->
+    <h2>Engineering Handoff Savings Calculator</h2>
+    <p class="calc-subheading">See how much engineering time your team gets back when PMs and marketers ship updates themselves.</p>
+    <div class="card grid calc">
+      <div class="calc-inputs">
+        <div class="calc-field">
+          <label for="calc-people">Number of PMs/Marketers <span class="calc-value" id="calc-people-value">5</span></label>
+          <input type="range" id="calc-people" min="1" max="20" step="1" value="5">
+        </div>
+        <div class="calc-field">
+          <label for="calc-tweaks">Website/Product Tweaks per Month <span class="calc-value" id="calc-tweaks-value">10</span></label>
+          <input type="range" id="calc-tweaks" min="1" max="30" step="1" value="10">
+        </div>
+      </div>
+      <div class="calc-results" aria-live="polite">
+        <div class="calc-result">
+          <div class="calc-result-label">Engineering Hours Saved / month</div>
+          <div class="calc-result-number" id="calc-hours">200</div>
+        </div>
+        <div class="calc-result">
+          <div class="calc-result-label">Annual Dollars Saved</div>
+          <div class="calc-result-number" id="calc-dollars">$240,000</div>
+        </div>
+        <p class="calc-note">Assumes each tweak costs 4 hours of engineering coordination and waiting time, valued at $100/hour.</p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var HOURS_PER_TWEAK = 4;
+        var HOURLY_RATE = 100;
+        var people = document.getElementById('calc-people');
+        var tweaks = document.getElementById('calc-tweaks');
+        var currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+        var number = new Intl.NumberFormat('en-US');
+        function update() {
+          var p = Number(people.value);
+          var t = Number(tweaks.value);
+          var monthlyHours = p * t * HOURS_PER_TWEAK;
+          document.getElementById('calc-people-value').textContent = p;
+          document.getElementById('calc-tweaks-value').textContent = t;
+          document.getElementById('calc-hours').textContent = number.format(monthlyHours);
+          document.getElementById('calc-dollars').textContent = currency.format(monthlyHours * 12 * HOURLY_RATE);
+        }
+        people.addEventListener('input', update);
+        tweaks.addEventListener('input', update);
+        update();
+      })();
+    </script>
   </section>
 
   <footer>
