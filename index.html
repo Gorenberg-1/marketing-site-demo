@@ -131,6 +131,54 @@
       font-size: 0.85rem;
       margin: 1.25rem 0 0;
     }
+    .calc-report {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .calc-report .btn {
+      border: none;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .calc-report-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .calc-report-form[hidden],
+    .calc-report-confirm[hidden] {
+      display: none;
+    }
+    .calc-report-form label {
+      flex-basis: 100%;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .calc-report-form input[type="email"] {
+      flex: 1 1 180px;
+      min-width: 0;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font: inherit;
+      color: var(--dark);
+    }
+    .calc-report-form input[type="email"]:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
+    }
+    .calc-report-confirm {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--dark);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -142,7 +190,7 @@
 
   <section class="hero">
     <h1>Turn product ideas into live features without the backlog</h1>
-    <p>Empower product managers, designers, and marketers to ship safe updates while engineers keep full merge control.</p>
+    <p>Ship product updates 10x faster. PMs and marketers make the changes, engineers keep full merge control.</p>
     <a href="#start" class="btn">Start Free Trial</a>
   </section>
 
@@ -188,6 +236,15 @@
           <div class="calc-result-number" id="calc-dollars">$240,000</div>
         </div>
         <p class="calc-note">Assumes each tweak costs 4 hours of engineering coordination and waiting time, valued at $100/hour.</p>
+        <div class="calc-report">
+          <button type="button" class="btn" id="calc-report-toggle" aria-expanded="false" aria-controls="calc-report-form">Get Full ROI Report</button>
+          <form class="calc-report-form" id="calc-report-form" hidden novalidate>
+            <label for="calc-report-email">Where should we send your report?</label>
+            <input type="email" id="calc-report-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+            <button type="submit" class="btn">Send Report</button>
+          </form>
+          <p class="calc-report-confirm" id="calc-report-confirm" role="status" hidden></p>
+        </div>
       </div>
     </div>
     <script>
@@ -210,6 +267,27 @@
         people.addEventListener('input', update);
         tweaks.addEventListener('input', update);
         update();
+
+        var toggle = document.getElementById('calc-report-toggle');
+        var form = document.getElementById('calc-report-form');
+        var email = document.getElementById('calc-report-email');
+        var confirmMsg = document.getElementById('calc-report-confirm');
+        toggle.addEventListener('click', function () {
+          toggle.hidden = true;
+          toggle.setAttribute('aria-expanded', 'true');
+          form.hidden = false;
+          email.focus();
+        });
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!email.checkValidity()) {
+            email.reportValidity();
+            return;
+          }
+          form.hidden = true;
+          confirmMsg.textContent = 'Thanks! Your full ROI report is on its way to ' + email.value + '.';
+          confirmMsg.hidden = false;
+        });
       })();
     </script>
   </section>
